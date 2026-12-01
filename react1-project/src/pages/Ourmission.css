@@ -1,0 +1,392 @@
+
+/* =========================================
+   HYPERTEST - OUR MISSION
+   WHITE + CYAN ABSTRACT STYLE
+========================================= */
+
+/* =========================================
+   MISSION HERO HEADING CARD
+========================================= */
+
+.mission-page .mission-hero {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(120deg, #ffffff, #f2fbff, #eafaff);
+}
+
+/* HERO CARD */
+.mission-page .mission-hero::before {
+  content: "";
+  position: absolute;
+  inset: 28px 6%;
+
+  background:
+    radial-gradient(
+      circle at 8% 90%,
+      rgba(0, 188, 212, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #f8fdff, #ffffff, #eefaff);
+
+  border: 1px solid #cceef5;
+  border-radius: 24px;
+  box-shadow: 0 14px 35px rgba(0, 150, 180, 0.09);
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* HERO DECORATIVE DOTS */
+.mission-page .mission-hero::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  right: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+
+  background-image: radial-gradient(
+    rgba(0, 174, 200, 0.24) 2px,
+    transparent 2px
+  );
+
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to bottom left, black, transparent);
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* HERO TEXT */
+.mission-page .mission-hero h1,
+.mission-page .mission-hero p {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   MISSION DETAIL CARD DESIGN
+   WHITE + CYAN ABSTRACT STYLE
+========================================= */
+
+.mission-page .vm-detail {
+  position: relative;
+  max-width: 1200px;
+  width: 90%;
+  margin: 65px auto;
+  padding: 55px 60px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(0, 188, 212, 0.20) 1.5px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle,
+      rgba(0, 188, 212, 0.12) 1px,
+      transparent 2px
+    ),
+    linear-gradient(135deg, #ffffff, #f0fcff);
+
+  background-size: 22px 22px, 15px 15px, cover;
+  background-position: right 25px top 25px, right 10px top 10px, center;
+
+  border: 1px solid #d7f3f8;
+  border-radius: 28px;
+
+  box-shadow: 0 20px 45px rgba(0, 157, 185, 0.09);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* TOP CYAN ACCENT LINE */
+.mission-page .vm-detail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+
+  background: linear-gradient(
+    90deg,
+    #00bcd4,
+    #80e8f3,
+    #ffffff
+  );
+}
+
+/* DECORATIVE DOTS + ABSTRACT SHAPE */
+.mission-page .vm-detail::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 280px;
+
+  pointer-events: none;
+  z-index: 0;
+
+  background:
+    radial-gradient(circle, #00bcd4 2px, transparent 3px) 40px 40px / 45px 45px,
+    radial-gradient(circle, #72dce9 2px, transparent 3px) 100px 80px / 35px 35px,
+    radial-gradient(circle, rgba(0, 188, 212, 0.25), transparent 70%);
+
+  opacity: 0.8;
+}
+
+/* CONTENT ABOVE DECORATIONS */
+.mission-page .vm-detail > *,
+.mission-page .mission-detail-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   DETAIL HEADING
+========================================= */
+
+.mission-page .vm-detail h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: #082b45;
+  margin: 0 0 25px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* CYAN UNDERLINE */
+.mission-page .vm-detail h2::after {
+  content: "";
+  display: block;
+  width: 75px;
+  height: 5px;
+
+  background: linear-gradient(
+    90deg,
+    #00bcd4,
+    #71e0ed
+  );
+
+  border-radius: 10px;
+  margin-top: 16px;
+}
+
+/* SPARKLE */
+.mission-page .vm-detail h2::before {
+  content: "✦";
+  position: absolute;
+  right: 30px;
+  top: 30px;
+
+  font-size: 30px;
+  color: #74dce9;
+  opacity: 0.7;
+}
+
+/* =========================================
+   MISSION CONTENT
+========================================= */
+
+.mission-page .mission-detail-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 45px;
+
+  margin-top: 30px;
+}
+
+.mission-page .mission-text {
+  flex: 1.15;
+}
+
+/* PARAGRAPHS - BRIGHTER & CLEARER */
+.mission-page .mission-text p {
+  font-size: 16px;
+  line-height: 1.9;
+
+  color: #334f68;
+  font-weight: 500;
+
+  margin-bottom: 22px;
+}
+
+/* =========================================
+   IMAGE FRAME
+========================================= */
+
+.mission-page .mission-image {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  padding: 12px;
+
+  border-radius: 25px;
+
+  background: linear-gradient(
+    135deg,
+    #dff9fc,
+    #ffffff,
+    #bceff5
+  );
+}
+
+/* IMAGE */
+.mission-page .mission-image img {
+  display: block;
+  width: 100%;
+  height: 380px;
+
+  object-fit: cover;
+
+  border-radius: 18px;
+  border: 2px solid #ffffff;
+
+  box-shadow: 0 12px 30px rgba(0, 135, 160, 0.12);
+
+  transition: transform 0.4s ease;
+}
+
+/* IMAGE HOVER */
+.mission-page .mission-image img:hover {
+  transform: scale(1.02);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.mission-page .vm-back-link,
+.mission-page .vm-next-link {
+  transition: all 0.3s ease;
+}
+
+.mission-page .vm-back-link:hover,
+.mission-page .vm-next-link:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   TABLET & MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* HERO CARD */
+  .mission-page .mission-hero::before {
+    inset: 18px 3%;
+    border-radius: 19px;
+  }
+
+  .mission-page .mission-hero::after {
+    width: 90px;
+    height: 90px;
+    right: 7%;
+  }
+
+  /* DETAIL CARD */
+  .mission-page .vm-detail {
+    width: 92%;
+    margin: 35px auto;
+    padding: 35px 25px;
+    border-radius: 22px;
+  }
+
+  /* HEADING */
+  .mission-page .vm-detail h2 {
+    font-size: 27px;
+    color: #082b45;
+  }
+
+  .mission-page .vm-detail h2::before {
+    right: 5px;
+    top: -5px;
+    font-size: 24px;
+  }
+
+  /* CONTENT */
+  .mission-page .mission-detail-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .mission-page .mission-text,
+  .mission-page .mission-image {
+    width: 100%;
+  }
+
+  /* PARAGRAPHS MOBILE */
+  .mission-page .mission-text p {
+    color: #334f68;
+    font-weight: 500;
+  }
+
+  /* IMAGE */
+  .mission-page .mission-image {
+    padding: 8px;
+  }
+
+  .mission-page .mission-image img {
+    height: 300px;
+  }
+
+  /* BUTTONS SIDE BY SIDE ON TABLET */
+  .mission-page .vm-back-link,
+  .mission-page .vm-next-link {
+    display: inline-flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 15px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .mission-page .vm-detail {
+    padding: 30px 20px;
+  }
+
+  .mission-page .vm-detail h2 {
+    font-size: 24px;
+  }
+
+  .mission-page .mission-text p {
+    color: #334f68;
+    font-weight: 500;
+  }
+
+  .mission-page .mission-image img {
+    height: 240px;
+  }
+
+  /* BUTTONS SIDE BY SIDE ON SMALL MOBILE */
+  .mission-page .vm-back-link,
+  .mission-page .vm-next-link {
+    display: inline-flex !important;
+    width: auto !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 15px;
+    margin-top: 15px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+}
