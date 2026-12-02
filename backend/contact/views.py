@@ -1,4 +1,5 @@
 import json
+import logging
 import re
 
 from django.http import JsonResponse
@@ -7,6 +8,8 @@ from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
 
 from .models import ContactInquiry
+
+logger = logging.getLogger(__name__)
 
 
 @csrf_exempt
@@ -95,7 +98,8 @@ def submit_contact(request):
             status=400
         )
 
-    except Exception as e:
+    except Exception:
+        logger.exception("Error while submitting contact inquiry")
         return JsonResponse(
             {"error": "Something went wrong while submitting your inquiry."},
             status=500

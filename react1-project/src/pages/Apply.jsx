@@ -425,7 +425,7 @@ function Apply() {
                 placeholder="Enter your Gmail address"
                 value={formData.email}
                 onChange={handleChange}
-                pattern="[A-Za-z][A-Za-z0-9._%+-]*@(gmail\.com|gm\.co)"
+                pattern="[A-Za-z][A-Za-z0-9._%+\-]*@(gmail\.com|gm\.co)"
                 title="Email must start with an alphabet and end with @gmail.com or @gm.co."
                 required
               />

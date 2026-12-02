@@ -1,9 +1,12 @@
 
+import logging
 import re
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from .models import CareerApplication
+
+logger = logging.getLogger(__name__)
 
 
 @csrf_exempt
@@ -120,19 +123,25 @@ def submit_application(request):
             status=400
         )
 
-    # Save application to MySQL
-    application = CareerApplication.objects.create(
-        full_name=full_name,
-        application_type=application_type,
-        employee_id=employee_id or None,
-        current_role=current_role or None,
-        email=email,
-        phone=phone,
-        college_department=college_department or None,
-        qualification=qualification,
-        position=position,
-        resume=resume,
-    )
+    try:
+        application = CareerApplication.objects.create(
+            full_name=full_name,
+            application_type=application_type,
+            employee_id=employee_id or None,
+            current_role=current_role or None,
+            email=email,
+            phone=phone,
+            college_department=college_department or None,
+            qualification=qualification,
+            position=position,
+            resume=resume,
+        )
+    except Exception:
+        logger.exception("Error while submitting career application")
+        return JsonResponse(
+            {"error": "Something went wrong while submitting your application."},
+            status=500
+        )
 
     # Success response
     return JsonResponse(
