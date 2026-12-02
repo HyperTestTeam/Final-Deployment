@@ -1857,3 +1857,34 @@
   color: #07869d;
   flex-shrink: 0;
 }
+
+/* Full-bleed Contact page & cover-fit hero banner */
+.section.contact {
+  background: #ffffff;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: clip;
+}
+
+.section.contact::before {
+  display: none;
+}
+
+.section.contact .wrap.contact-page {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.section.contact .contact-page .contact-heading {
+  width: 100% !important;
+  max-width: none !important;
+  left: auto;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
