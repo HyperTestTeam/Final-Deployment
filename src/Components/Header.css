@@ -1,0 +1,836 @@
+/* =========================================
+   HYPERTESTINC HEADER
+   CYAN + WHITE PROFESSIONAL THEME
+   (light + dark support)
+   RESPONSIVE: 250px  ->  2560px
+========================================= */
+
+:root {
+  --hdr-bg: #ffffff;
+  --hdr-border: #e5f3f8;
+  --hdr-shadow: rgba(0, 160, 200, 0.05);
+  --hdr-text: #14283b;
+  --hdr-accent: #08bfe4;
+  --panel-bg: #ffffff;
+  --overlay-bg: rgba(8, 25, 40, 0.45);
+  --dd-bg: #ffffff;
+  --dd-hover: #eefafd;
+
+  /* UPDATED: header height okate variable lo, breakpoints lo marthundi.
+     Mobile panel / overlay kuda idi use chesthayi, so alignment eppudu correct. */
+  --hdr-h: 90px;
+}
+
+:root[data-theme="dark"] {
+  --hdr-bg: #0f1e2e;
+  --hdr-border: #1c3248;
+  --hdr-shadow: rgba(0, 0, 0, 0.3);
+  --hdr-text: #eaf4fa;
+  --hdr-accent: #2fd0ef;
+  --panel-bg: #13263a;
+  --overlay-bg: rgba(0, 0, 0, 0.6);
+  --dd-bg: #13263a;
+  --dd-hover: #1b3550;
+}
+
+.hyper-header {
+  width: 100%;
+  height: var(--hdr-h);               /* UPDATED */
+  padding: 0 5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;                          /* UPDATED: logo & menu button gap */
+
+  background: var(--hdr-bg);
+  border-bottom: 1px solid var(--hdr-border);
+  box-shadow: 0 4px 18px var(--hdr-shadow);
+
+  position: relative;
+  z-index: 1000;
+
+  box-sizing: border-box;
+  font-family: "DM Sans", Arial, sans-serif;
+  transition: background 0.3s ease;
+}
+
+.hyper-header * {
+  box-sizing: border-box;
+}
+
+/* LOGO */
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  min-width: 0;                       /* UPDATED: chinna screens lo shrink avvadaniki */
+  flex-shrink: 1;
+}
+
+.header-logo a {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo img {
+  width: 220px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* NAVIGATION */
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.header-nav > a,
+.dropdown-trigger {
+  position: relative;
+
+  color: var(--hdr-text);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+
+  text-decoration: none;
+  white-space: nowrap;                /* UPDATED: links break avvakunda */
+  transition: all 0.3s ease;
+}
+
+/* NAV HOVER */
+
+.header-nav > a:not(.header-contact-btn)::after,
+.dropdown-trigger::after {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  bottom: -8px;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--hdr-accent);
+  transition: width 0.3s ease;
+}
+
+.header-nav > a:not(.header-contact-btn):hover::after,
+.dropdown-trigger:hover::after {
+  width: 100%;
+}
+
+.header-nav > a:hover,
+.dropdown-trigger:hover {
+  color: var(--hdr-accent);
+}
+
+/* ACTIVE LINK */
+
+.header-nav > a.active-link,
+.dropdown-trigger.active-link {
+  color: var(--hdr-accent);
+}
+
+.header-nav > a.active-link::after,
+.dropdown-trigger.active-link::after {
+  width: 100%;
+}
+
+/* SERVICES DROPDOWN */
+
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.chevron {
+  transition: transform 0.25s ease;
+}
+
+.nav-dropdown.open .chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  display: none;
+  flex-direction: column;
+}
+
+.nav-dropdown.open .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-menu a {
+  color: var(--hdr-text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+  color: var(--hdr-accent);
+}
+
+/* THEME TOGGLE */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 9px 16px;
+
+  background: transparent;
+  color: var(--hdr-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;                /* UPDATED */
+
+  border: 1px solid var(--hdr-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle svg {
+  color: var(--hdr-accent);
+}
+
+.theme-toggle:hover {
+  border-color: var(--hdr-accent);
+  color: var(--hdr-accent);
+}
+
+/* CONTACT BUTTON */
+
+.header-nav .header-contact-btn {
+  padding: 13px 23px;
+
+  color: #ffffff;
+  background: #08bfe4;
+
+  border: 1px solid #08bfe4;
+  border-radius: 8px;
+
+  transition: all 0.3s ease;
+}
+
+.header-nav .header-contact-btn:hover {
+  color: #08bfe4;
+  background: #ffffff;
+
+  box-shadow: 0 5px 18px rgba(8, 191, 228, 0.15);
+  transform: translateY(-2px);
+}
+
+/* MENU BUTTON */
+
+.menu-toggle {
+  display: none;
+  flex-shrink: 0;                     /* UPDATED: eppudu chinnaga avvadu */
+
+  background: transparent;
+  border: none;
+
+  color: var(--hdr-accent);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* FOCUS (keyboard) */
+
+.dropdown-trigger:focus-visible,
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible,
+.chat-fab:focus-visible,
+.header-nav a:focus-visible {
+  outline: 2px solid var(--hdr-accent);
+  outline-offset: 3px;
+}
+
+/* FLOATING CHAT BUTTON */
+
+.chat-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1100;
+
+  width: 62px;
+  height: 62px;
+
+  display: grid;
+  place-items: center;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #2fd0ef, #08bfe4);
+
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  box-shadow: 0 8px 22px rgba(8, 191, 228, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.chat-fab:hover {
+  transform: scale(1.07);
+}
+
+/* DESKTOP DROPDOWN POPUP */
+/* UPDATED: 701px -> 901px (mobile menu breakpoint tho match avvali) */
+
+@media (min-width: 901px) {
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: -16px;
+
+    min-width: 210px;
+    padding: 10px 8px;
+    margin-top: 18px;
+
+    background: var(--dd-bg);
+    border: 1px solid var(--hdr-border);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  /* hover bridge, gap lo hover pogottukokunda */
+  .dropdown-menu::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    height: 20px;
+  }
+
+  .nav-dropdown:hover .dropdown-menu {
+    display: flex;
+  }
+
+  .dropdown-menu a {
+    padding: 10px 14px;
+    border-radius: 6px;
+  }
+
+  .dropdown-menu a:hover {
+    background: var(--dd-hover);
+  }
+}
+
+/* =========================================
+   UPDATED: EXTRA LARGE SCREENS (1600px - 2560px)
+   Content ni center lo unchi, logo/text/buttons penchanu
+========================================= */
+
+@media (min-width: 1600px) {
+
+  :root {
+    --hdr-h: 100px;
+  }
+
+  .hyper-header {
+    /* content max 1700px, migatha space renditiki saman ga */
+    padding: 0 max(5%, calc((100% - 1700px) / 2));
+  }
+
+  .header-logo img {
+    width: 250px;
+  }
+
+  .header-nav {
+    gap: 42px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 17px;
+  }
+
+  .dropdown-menu a {
+    font-size: 16px;
+  }
+
+  .theme-toggle {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1920px) {
+
+  :root {
+    --hdr-h: 110px;
+  }
+
+  .hyper-header {
+    padding: 0 max(5%, calc((100% - 1800px) / 2));
+  }
+
+  .header-logo img {
+    width: 280px;
+  }
+
+  .header-nav {
+    gap: 48px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 18px;
+  }
+
+  .dropdown-menu a {
+    font-size: 17px;
+  }
+
+  .theme-toggle {
+    font-size: 16px;
+    padding: 11px 20px;
+  }
+
+  .header-nav .header-contact-btn {
+    padding: 15px 28px;
+  }
+}
+
+@media (min-width: 2300px) {
+
+  :root {
+    --hdr-h: 120px;
+  }
+
+  .hyper-header {
+    padding: 0 max(5%, calc((100% - 2000px) / 2));
+  }
+
+  .header-logo img {
+    width: 310px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 20px;
+  }
+
+  .dropdown-menu a {
+    font-size: 18px;
+  }
+
+  .theme-toggle {
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   TABLET / SMALL LAPTOP (901px - 1100px)
+   UPDATED: pata "max-width: 900px" block ikkada marchanu.
+   Mundu 768px lo nav items overflow ayyevi, ippudu
+   ee range lo desktop nav tight ga fit avthundi.
+========================================= */
+
+@media (max-width: 1100px) {
+
+  :root {
+    --hdr-h: 80px;
+  }
+
+  .hyper-header {
+    padding: 0 4%;
+  }
+
+  .header-logo img {
+    width: 180px;
+  }
+
+  .header-nav {
+    gap: 20px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 14px;
+  }
+
+  .theme-toggle {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .header-nav .header-contact-btn {
+    padding: 11px 18px;
+  }
+}
+
+/* =========================================
+   MOBILE SLIDE MENU  (900px and below)
+   UPDATED: 700px -> 900px. 768px (iPad portrait)
+   lo ippudu hamburger menu vasthundi.
+========================================= */
+
+@media (max-width: 900px) {
+
+  :root {
+    --hdr-h: 75px;
+  }
+
+  .hyper-header {
+    padding: 0 5%;
+
+    /* UPDATED: scroll chesinappudu kuda header & menu align ga undali */
+    position: sticky;
+    top: 0;
+  }
+
+  .header-logo img {
+    width: 170px;
+  }
+
+  /* MENU ICON */
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    z-index: 1004;
+
+    font-size: 28px;
+    color: var(--hdr-accent);
+
+    min-width: 44px;                  /* UPDATED: touch target */
+    min-height: 44px;
+    padding: 5px;
+    line-height: 1;
+
+    cursor: pointer;
+  }
+
+  /* MOBILE NAV PANEL */
+
+  .header-nav {
+    display: flex !important;
+
+    position: fixed;
+
+    top: var(--hdr-h);                /* UPDATED */
+    right: 0;
+    left: auto;
+
+    width: 80%;
+    max-width: 340px;
+
+    height: calc(100vh - var(--hdr-h));
+    height: calc(100dvh - var(--hdr-h));
+
+    background: var(--panel-bg);
+
+    padding: 35px 25px;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    gap: 28px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    border-left: 1px solid var(--hdr-border);
+
+    box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.08);
+
+    z-index: 1002;
+
+    /* CLOSED POSITION */
+
+    transform: translateX(100%);
+    visibility: hidden;
+
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.45s;
+  }
+
+  /* OPEN POSITION */
+
+  .header-nav.active {
+    transform: translateX(0);
+    visibility: visible;
+
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+
+  /* MENU LINKS */
+
+  .header-nav > a,
+  .dropdown-trigger {
+    width: 100%;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    color: var(--hdr-text);
+
+    padding-bottom: 8px;
+  }
+
+  .header-nav > a.active-link,
+  .dropdown-trigger.active-link {
+    color: var(--hdr-accent);
+  }
+
+  /* LINK UNDERLINE */
+
+  .header-nav > a:not(.header-contact-btn)::after,
+  .dropdown-trigger::after {
+    bottom: 0;
+  }
+
+  /* SERVICES DROPDOWN (accordion) */
+
+  .nav-dropdown {
+    width: 100%;
+  }
+
+  .dropdown-trigger {
+    justify-content: space-between;
+  }
+
+  .dropdown-menu {
+    padding: 6px 0 0 14px;
+    margin-top: 10px;
+    border-left: 2px solid var(--hdr-border);
+  }
+
+  .dropdown-menu a {
+    padding: 9px 0;
+    font-size: 15px;
+  }
+
+  /* THEME TOGGLE */
+
+  .theme-toggle {
+    width: 100%;
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  /* CONTACT BUTTON */
+
+  .header-nav .header-contact-btn {
+    width: 100%;
+    text-align: center;
+
+    padding: 15px 20px;
+
+    border-radius: 8px;
+    margin-top: 5px;
+  }
+
+  /* OVERLAY */
+
+  .menu-overlay {
+    position: fixed;
+
+    top: var(--hdr-h);                /* UPDATED */
+    left: 0;
+
+    width: 100%;
+    height: calc(100vh - var(--hdr-h));
+    height: calc(100dvh - var(--hdr-h));
+
+    border: none;
+    padding: 0;
+    margin: 0;
+
+    background: var(--overlay-bg);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 1001;
+
+    transition:
+      opacity 0.35s ease,
+      visibility 0s linear 0.35s;
+
+    cursor: pointer;
+  }
+
+  /* OVERLAY OPEN */
+
+  .menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+      opacity 0.35s ease,
+      visibility 0s;
+  }
+
+  /* chat button menu open unnappudu kindaki */
+  .chat-fab {
+    right: 16px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* =========================================
+   PHONES (480px and below)  -- UPDATED: kotha
+========================================= */
+
+@media (max-width: 480px) {
+
+  .hyper-header {
+    padding: 0 4%;
+  }
+
+  .header-logo img {
+    width: 155px;
+  }
+
+  .header-nav {
+    width: 85%;
+    padding: 30px 22px;
+    gap: 24px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE (380px and below)
+========================================= */
+
+@media (max-width: 380px) {
+
+  .header-logo img {
+    width: 140px;
+  }
+
+  .header-nav {
+    width: 88%;
+    padding: 28px 20px;
+  }
+
+  .menu-toggle {
+    font-size: 26px;
+  }
+}
+
+/* =========================================
+   VERY SMALL (320px and below)  -- UPDATED: kotha
+========================================= */
+
+@media (max-width: 320px) {
+
+  .hyper-header {
+    padding: 0 3%;
+    gap: 6px;
+  }
+
+  .header-logo img {
+    width: 120px;
+  }
+
+  .header-nav {
+    width: 90%;
+    padding: 24px 18px;
+    gap: 22px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 16px;
+  }
+
+  .dropdown-menu a {
+    font-size: 14px;
+  }
+
+  .menu-toggle {
+    font-size: 24px;
+    min-width: 40px;
+  }
+
+  .chat-fab {
+    right: 10px;
+    bottom: 10px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* =========================================
+   EXTREMELY SMALL (280px and below)  -- UPDATED: kotha
+   Galaxy Fold laanti devices (250px - 280px)
+========================================= */
+
+@media (max-width: 280px) {
+
+  .header-logo img {
+    width: 100px;
+  }
+
+  .header-nav {
+    width: 92%;
+    padding: 20px 14px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 15px;
+  }
+
+  .theme-toggle {
+    font-size: 13px;
+    padding: 12px 8px;
+  }
+
+  .header-nav .header-contact-btn {
+    padding: 13px 12px;
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .header-nav,
+  .menu-overlay,
+  .chevron,
+  .chat-fab {
+    transition: none !important;
+  }
+}
