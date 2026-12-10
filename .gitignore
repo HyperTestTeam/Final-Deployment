@@ -1,2 +1,12 @@
+<<<<<<< HEAD
 node_modules/
 dist/
+=======
+__pycache__/
+*.py[cod]
+*.sqlite3
+staticfiles/
+.venv/
+venv/
+.env
+>>>>>>> 31ee65d1d87f5d6cdaa5ca7cfbe781da8b436b08
